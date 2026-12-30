@@ -1,0 +1,181 @@
+split,classifier,remedy,seed,average_precision,caught_in_top,alerts,caught
+Day 1 to day 2,Logistic regression,No rebalancing,0,0.641,134.0,164,120
+Day 1 to day 2,Logistic regression,Class weights,0,0.7772,159.0,4674,187
+Day 1 to day 2,Logistic regression,Undersampling,0,0.55,109.0,7679,193
+Day 1 to day 2,Logistic regression,SMOTE,0,0.7767,155.0,4008,184
+Day 1 to day 2,Random forest,No rebalancing,0,0.7771,147.0,153,139
+Day 1 to day 2,Random forest,Class weights,0,0.782,165.0,197,165
+Day 1 to day 2,Random forest,Undersampling,0,0.796,167.0,2793,185
+Day 1 to day 2,Random forest,SMOTE,0,0.7545,164.0,205,164
+Day 1 to day 2,Gradient boosting,No rebalancing,0,0.7784,164.0,170,148
+Day 1 to day 2,Gradient boosting,Class weights,0,0.7591,155.0,450,171
+Day 1 to day 2,Gradient boosting,Undersampling,0,0.7561,151.0,4366,184
+Day 1 to day 2,Gradient boosting,SMOTE,0,0.7458,157.0,1180,173
+Day 2 to day 1,Logistic regression,No rebalancing,0,0.7153,162.0,244,200
+Day 2 to day 1,Logistic regression,Class weights,0,0.6575,160.0,1180,229
+Day 2 to day 1,Logistic regression,Undersampling,0,0.6284,152.0,2300,240
+Day 2 to day 1,Logistic regression,SMOTE,0,0.6506,159.0,1292,227
+Day 2 to day 1,Random forest,No rebalancing,0,0.6431,161.0,242,200
+Day 2 to day 1,Random forest,Class weights,0,0.6728,163.0,275,226
+Day 2 to day 1,Random forest,Undersampling,0,0.644,160.0,2522,247
+Day 2 to day 1,Random forest,SMOTE,0,0.652,165.0,287,233
+Day 2 to day 1,Gradient boosting,No rebalancing,0,0.7389,163.0,248,208
+Day 2 to day 1,Gradient boosting,Class weights,0,0.6832,162.0,295,234
+Day 2 to day 1,Gradient boosting,Undersampling,0,0.5506,158.0,5208,252
+Day 2 to day 1,Gradient boosting,SMOTE,0,0.6768,164.0,312,240
+Random split,Logistic regression,No rebalancing,0,0.7518,155.0,159,133
+Random split,Logistic regression,Class weights,0,0.7606,171.0,3382,191
+Random split,Logistic regression,Undersampling,0,0.7311,156.0,5502,195
+Random split,Logistic regression,SMOTE,0,0.7636,171.0,3697,193
+Random split,Random forest,No rebalancing,0,0.8209,164.0,180,156
+Random split,Random forest,Class weights,0,0.8464,170.0,248,179
+Random split,Random forest,Undersampling,0,0.7017,167.0,1806,186
+Random split,Random forest,SMOTE,0,0.8532,172.0,295,183
+Random split,Gradient boosting,No rebalancing,0,0.8525,174.0,184,170
+Random split,Gradient boosting,Class weights,0,0.8199,174.0,265,181
+Random split,Gradient boosting,Undersampling,0,0.7123,165.0,4500,190
+Random split,Gradient boosting,SMOTE,0,0.832,173.0,378,184
+Day 1 to day 2,Logistic regression,No rebalancing,1,0.641,134.0,164,120
+Day 1 to day 2,Logistic regression,Class weights,1,0.7772,159.0,4674,187
+Day 1 to day 2,Logistic regression,Undersampling,1,0.4725,112.0,10457,195
+Day 1 to day 2,Logistic regression,SMOTE,1,0.7747,154.0,4018,184
+Day 1 to day 2,Random forest,No rebalancing,1,0.7738,148.0,159,140
+Day 1 to day 2,Random forest,Class weights,1,0.7835,165.0,204,165
+Day 1 to day 2,Random forest,Undersampling,1,0.8006,164.0,2969,186
+Day 1 to day 2,Random forest,SMOTE,1,0.765,164.5,208,166
+Day 1 to day 2,Gradient boosting,No rebalancing,1,0.7784,164.0,170,148
+Day 1 to day 2,Gradient boosting,Class weights,1,0.7591,155.0,450,171
+Day 1 to day 2,Gradient boosting,Undersampling,1,0.6863,130.0,8579,194
+Day 1 to day 2,Gradient boosting,SMOTE,1,0.7504,157.0,1139,172
+Day 2 to day 1,Logistic regression,No rebalancing,1,0.7153,162.0,244,200
+Day 2 to day 1,Logistic regression,Class weights,1,0.6575,160.0,1180,229
+Day 2 to day 1,Logistic regression,Undersampling,1,0.451,109.0,3094,244
+Day 2 to day 1,Logistic regression,SMOTE,1,0.6525,160.0,1291,228
+Day 2 to day 1,Random forest,No rebalancing,1,0.6888,161.0,244,202
+Day 2 to day 1,Random forest,Class weights,1,0.6873,162.5,278,227
+Day 2 to day 1,Random forest,Undersampling,1,0.6182,160.0,2553,244
+Day 2 to day 1,Random forest,SMOTE,1,0.6625,165.0,290,236
+Day 2 to day 1,Gradient boosting,No rebalancing,1,0.7389,163.0,248,208
+Day 2 to day 1,Gradient boosting,Class weights,1,0.6832,162.0,295,234
+Day 2 to day 1,Gradient boosting,Undersampling,1,0.6725,168.0,3332,251
+Day 2 to day 1,Gradient boosting,SMOTE,1,0.6968,164.0,312,240
+Random split,Logistic regression,No rebalancing,1,0.7822,162.0,148,132
+Random split,Logistic regression,Class weights,1,0.7535,168.0,3748,193
+Random split,Logistic regression,Undersampling,1,0.661,143.0,5474,200
+Random split,Logistic regression,SMOTE,1,0.7585,168.0,3969,195
+Random split,Random forest,No rebalancing,1,0.8292,165.0,167,150
+Random split,Random forest,Class weights,1,0.8642,172.0,226,182
+Random split,Random forest,Undersampling,1,0.7137,167.25,2694,190
+Random split,Random forest,SMOTE,1,0.8662,172.3333,275,184
+Random split,Gradient boosting,No rebalancing,1,0.885,179.0,173,168
+Random split,Gradient boosting,Class weights,1,0.864,173.0,255,186
+Random split,Gradient boosting,Undersampling,1,0.6368,144.0,6167,198
+Random split,Gradient boosting,SMOTE,1,0.8685,173.0,402,188
+Day 1 to day 2,Logistic regression,No rebalancing,2,0.641,134.0,164,120
+Day 1 to day 2,Logistic regression,Class weights,2,0.7772,159.0,4674,187
+Day 1 to day 2,Logistic regression,Undersampling,2,0.4266,102.0,8413,195
+Day 1 to day 2,Logistic regression,SMOTE,2,0.7726,153.0,3959,184
+Day 1 to day 2,Random forest,No rebalancing,2,0.7812,152.0,156,140
+Day 1 to day 2,Random forest,Class weights,2,0.7807,165.0,203,165
+Day 1 to day 2,Random forest,Undersampling,2,0.7819,159.0,2161,184
+Day 1 to day 2,Random forest,SMOTE,2,0.7559,165.0,218,166
+Day 1 to day 2,Gradient boosting,No rebalancing,2,0.7784,164.0,170,148
+Day 1 to day 2,Gradient boosting,Class weights,2,0.7591,155.0,450,171
+Day 1 to day 2,Gradient boosting,Undersampling,2,0.7481,153.0,4146,186
+Day 1 to day 2,Gradient boosting,SMOTE,2,0.7493,157.0,1081,173
+Day 2 to day 1,Logistic regression,No rebalancing,2,0.7153,162.0,244,200
+Day 2 to day 1,Logistic regression,Class weights,2,0.6575,160.0,1180,229
+Day 2 to day 1,Logistic regression,Undersampling,2,0.5249,131.0,1588,245
+Day 2 to day 1,Logistic regression,SMOTE,2,0.6505,160.0,1306,227
+Day 2 to day 1,Random forest,No rebalancing,2,0.6449,161.0,243,201
+Day 2 to day 1,Random forest,Class weights,2,0.7058,162.6364,279,229
+Day 2 to day 1,Random forest,Undersampling,2,0.6195,160.0,2454,244
+Day 2 to day 1,Random forest,SMOTE,2,0.672,164.0,291,234
+Day 2 to day 1,Gradient boosting,No rebalancing,2,0.7389,163.0,248,208
+Day 2 to day 1,Gradient boosting,Class weights,2,0.6832,162.0,295,234
+Day 2 to day 1,Gradient boosting,Undersampling,2,0.7097,162.0,2983,249
+Day 2 to day 1,Gradient boosting,SMOTE,2,0.6929,164.0,308,241
+Random split,Logistic regression,No rebalancing,2,0.7672,160.0,166,143
+Random split,Logistic regression,Class weights,2,0.7448,170.0,3941,198
+Random split,Logistic regression,Undersampling,2,0.5273,117.0,5736,197
+Random split,Logistic regression,SMOTE,2,0.7462,170.0,4243,199
+Random split,Random forest,No rebalancing,2,0.83,169.0,192,165
+Random split,Random forest,Class weights,2,0.8382,169.0,249,181
+Random split,Random forest,Undersampling,2,0.6728,170.0,2348,189
+Random split,Random forest,SMOTE,2,0.8266,167.0,320,183
+Random split,Gradient boosting,No rebalancing,2,0.8523,175.0,177,167
+Random split,Gradient boosting,Class weights,2,0.8469,172.0,260,182
+Random split,Gradient boosting,Undersampling,2,0.6491,161.0,4530,193
+Random split,Gradient boosting,SMOTE,2,0.8432,171.0,433,185
+Day 1 to day 2,Logistic regression,No rebalancing,3,0.641,134.0,164,120
+Day 1 to day 2,Logistic regression,Class weights,3,0.7772,159.0,4674,187
+Day 1 to day 2,Logistic regression,Undersampling,3,0.5058,113.0,12859,197
+Day 1 to day 2,Logistic regression,SMOTE,3,0.773,154.0,3950,184
+Day 1 to day 2,Random forest,No rebalancing,3,0.7721,148.0,151,133
+Day 1 to day 2,Random forest,Class weights,3,0.7879,163.0,212,166
+Day 1 to day 2,Random forest,Undersampling,3,0.7829,155.5,2610,186
+Day 1 to day 2,Random forest,SMOTE,3,0.7717,165.0,217,165
+Day 1 to day 2,Gradient boosting,No rebalancing,3,0.7784,164.0,170,148
+Day 1 to day 2,Gradient boosting,Class weights,3,0.7591,155.0,450,171
+Day 1 to day 2,Gradient boosting,Undersampling,3,0.7588,154.0,6232,192
+Day 1 to day 2,Gradient boosting,SMOTE,3,0.7535,157.0,1290,172
+Day 2 to day 1,Logistic regression,No rebalancing,3,0.7153,162.0,244,200
+Day 2 to day 1,Logistic regression,Class weights,3,0.6575,160.0,1180,229
+Day 2 to day 1,Logistic regression,Undersampling,3,0.5188,128.0,1420,243
+Day 2 to day 1,Logistic regression,SMOTE,3,0.6515,160.0,1315,228
+Day 2 to day 1,Random forest,No rebalancing,3,0.6354,161.0,242,200
+Day 2 to day 1,Random forest,Class weights,3,0.6537,161.0,281,229
+Day 2 to day 1,Random forest,Undersampling,3,0.6635,160.0,2650,244
+Day 2 to day 1,Random forest,SMOTE,3,0.6647,164.0,288,233
+Day 2 to day 1,Gradient boosting,No rebalancing,3,0.7389,163.0,248,208
+Day 2 to day 1,Gradient boosting,Class weights,3,0.6832,162.0,295,234
+Day 2 to day 1,Gradient boosting,Undersampling,3,0.6488,160.0,2994,250
+Day 2 to day 1,Gradient boosting,SMOTE,3,0.7099,164.0,311,240
+Random split,Logistic regression,No rebalancing,3,0.7688,152.0,166,137
+Random split,Logistic regression,Class weights,3,0.7577,168.0,3905,191
+Random split,Logistic regression,Undersampling,3,0.5221,120.0,6422,195
+Random split,Logistic regression,SMOTE,3,0.7601,169.0,4031,189
+Random split,Random forest,No rebalancing,3,0.8145,168.3333,186,165
+Random split,Random forest,Class weights,3,0.8189,169.0,243,176
+Random split,Random forest,Undersampling,3,0.6863,162.0,2474,190
+Random split,Random forest,SMOTE,3,0.8229,167.0,278,180
+Random split,Gradient boosting,No rebalancing,3,0.8559,175.0,177,168
+Random split,Gradient boosting,Class weights,3,0.8524,168.0,265,184
+Random split,Gradient boosting,Undersampling,3,0.6815,152.0,5324,191
+Random split,Gradient boosting,SMOTE,3,0.8421,172.0,394,184
+Day 1 to day 2,Logistic regression,No rebalancing,4,0.641,134.0,164,120
+Day 1 to day 2,Logistic regression,Class weights,4,0.7772,159.0,4674,187
+Day 1 to day 2,Logistic regression,Undersampling,4,0.7721,155.0,7817,193
+Day 1 to day 2,Logistic regression,SMOTE,4,0.7716,153.0,4033,183
+Day 1 to day 2,Random forest,No rebalancing,4,0.7756,150.0,149,134
+Day 1 to day 2,Random forest,Class weights,4,0.7903,166.0,203,166
+Day 1 to day 2,Random forest,Undersampling,4,0.7955,163.1429,2130,186
+Day 1 to day 2,Random forest,SMOTE,4,0.7716,165.6667,208,166
+Day 1 to day 2,Gradient boosting,No rebalancing,4,0.7784,164.0,170,148
+Day 1 to day 2,Gradient boosting,Class weights,4,0.7591,155.0,450,171
+Day 1 to day 2,Gradient boosting,Undersampling,4,0.7697,157.0,5460,190
+Day 1 to day 2,Gradient boosting,SMOTE,4,0.7528,157.0,1050,173
+Day 2 to day 1,Logistic regression,No rebalancing,4,0.7153,162.0,244,200
+Day 2 to day 1,Logistic regression,Class weights,4,0.6575,160.0,1180,229
+Day 2 to day 1,Logistic regression,Undersampling,4,0.3929,99.0,3143,244
+Day 2 to day 1,Logistic regression,SMOTE,4,0.6524,160.0,1302,228
+Day 2 to day 1,Random forest,No rebalancing,4,0.6368,161.0,238,196
+Day 2 to day 1,Random forest,Class weights,4,0.6633,163.7857,281,229
+Day 2 to day 1,Random forest,Undersampling,4,0.6569,160.0,2579,246
+Day 2 to day 1,Random forest,SMOTE,4,0.6798,165.0,294,236
+Day 2 to day 1,Gradient boosting,No rebalancing,4,0.7389,163.0,248,208
+Day 2 to day 1,Gradient boosting,Class weights,4,0.6832,162.0,295,234
+Day 2 to day 1,Gradient boosting,Undersampling,4,0.6531,163.0,4850,252
+Day 2 to day 1,Gradient boosting,SMOTE,4,0.6888,164.0,312,240
+Random split,Logistic regression,No rebalancing,4,0.7518,157.0,159,135
+Random split,Logistic regression,Class weights,4,0.7395,167.0,3897,195
+Random split,Logistic regression,Undersampling,4,0.6351,139.0,5271,195
+Random split,Logistic regression,SMOTE,4,0.736,167.0,3885,194
+Random split,Random forest,No rebalancing,4,0.8027,166.0,172,153
+Random split,Random forest,Class weights,4,0.8167,172.0,248,178
+Random split,Random forest,Undersampling,4,0.6587,160.0,2127,186
+Random split,Random forest,SMOTE,4,0.8309,169.3333,286,180
+Random split,Gradient boosting,No rebalancing,4,0.8556,173.0,178,167
+Random split,Gradient boosting,Class weights,4,0.8358,172.0,254,177
+Random split,Gradient boosting,Undersampling,4,0.6481,155.0,5694,192
+Random split,Gradient boosting,SMOTE,4,0.8508,174.0,356,181

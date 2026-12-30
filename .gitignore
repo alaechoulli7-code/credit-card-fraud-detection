@@ -1,0 +1,13 @@
+# The dataset (about 150 MB) is downloaded by data/download.py, never committed
+data/*.csv
+data/*.part
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/

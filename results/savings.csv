@@ -1,0 +1,25 @@
+cost,rule,alerts,caught,saved
+1,probability > 0.5,170,148,0.555
+1,probability × amount > cost,831,114,0.8158
+1,"same rule, regression with class weights",42723,135,-0.5971
+1,"same rule, that regression corrected",949,116,0.7063
+2,probability > 0.5,170,148,0.5487
+2,probability × amount > cost,429,100,0.6846
+2,"same rule, regression with class weights",32620,123,-1.4436
+2,"same rule, that regression corrected",666,104,0.6911
+5,probability > 0.5,170,148,0.5297
+5,probability × amount > cost,211,90,0.6534
+5,"same rule, regression with class weights",20320,107,-2.8777
+5,"same rule, that regression corrected",433,93,0.6052
+10,probability > 0.5,170,148,0.4981
+10,probability × amount > cost,137,79,0.6109
+10,"same rule, regression with class weights",13123,96,-3.983
+10,"same rule, that regression corrected",312,84,0.5459
+20,probability > 0.5,170,148,0.4349
+20,probability × amount > cost,101,71,0.5507
+20,"same rule, regression with class weights",7778,87,-4.916
+20,"same rule, that regression corrected",223,78,0.4929
+50,probability > 0.5,170,148,0.2452
+50,probability × amount > cost,69,55,0.461
+50,"same rule, regression with class weights",3331,67,-5.4147
+50,"same rule, that regression corrected",149,58,0.3293

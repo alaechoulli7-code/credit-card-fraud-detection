@@ -1,0 +1,27 @@
+# Runs the tests on GitHub's machines at every push to main and on every pull request.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read  # the workflow can read the code and nothing else
+
+jobs:
+  pytest:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # Copy the repository onto the machine
+      - uses: actions/checkout@v7
+      # Install Python, and keep downloaded packages for the next runs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest
