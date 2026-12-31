@@ -8,7 +8,7 @@ The data are 284,807 real payments made over two days. Only 492 are frauds (0.17
 
 Trained on the first day, gradient boosting catches **164 of the 211 frauds of the second day with 200 alerts**. Three findings matter more than that score:
 
-1. **A random test split flatters most models.** It puts near-copies of the same fraud on both sides. Gradient boosting then reaches an average precision of 0.86, against 0.78 on a new day, where its lead over logistic regression disappears.
+1. **A random test split flatters most models.** Gradient boosting reaches an average precision of 0.86 on random splits, against 0.78 on a new day, where its lead over logistic regression disappears. Near-copies of the same fraud, on both sides of a random split, explain less than half of the gap.
 2. **Rebalancing the classes always adds alerts, but only sometimes skill.** Class weights take logistic regression from 164 to 4,674 alerts. Its ranking gets better on one test day and worse on the other. Gradient boosting ranks best without any remedy.
 3. **Expected loss is a better trigger than probability.** If a check costs 5, alerting when *probability × amount* exceeds 5 saves 65% of the stolen money. The usual threshold of 0.5 saves 53%.
 
@@ -22,7 +22,9 @@ Built with Python, scikit-learn and imbalanced-learn. This repository is a Decem
 
 Random splits give the better score in 20 of the 24 comparisons above, including the 6 without rebalancing. They also change the conclusion: on them, gradient boosting leads the best logistic regression by 0.10. On the second day the lead is 0.00 (95% interval -0.03 to +0.03), and 0.02 when the two days are swapped.
 
-**Why?** Frauds come in bursts of near-identical payments, and a random split puts some of each burst on both sides. As a result, 37% of the test frauds have a near-copy in the training set, closer than any two frauds from different days. With 200 alerts, boosting catches 89% of these copies but 79% of the other frauds, about as many as on the new day (78%).
+**Why?** Leakage is the obvious suspect. Frauds come in bursts: chains of payments in which each fraud is closer to the next one than any two frauds from different days. A random split cuts these bursts, and 36% of the test frauds then come from a burst that the model has already seen.
+
+To test this explanation, I drew 20 random splits twice: as usual, then with every burst kept on one side. The average precision of boosting falls from 0.85 to 0.83. The fall is 0.02 (95% interval over the draws 0.01 to 0.03), out of a gap of 0.07 with the new day. The lead over logistic regression, both without rebalancing, does not shrink: 0.10, then 0.11. **Near-copies explain less than half of the gap, and none of the lead.** The rest comes with the change of day, and two days are too few to tell a lasting drift from bad luck.
 
 ## 2. Rebalancing always adds alerts, but only sometimes skill
 
@@ -71,7 +73,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-With Python 3.12 or later, this downloads the data (about 150 MB) and rewrites every number and figure above in about 15 minutes on 4 CPU cores. `python -m pytest` runs the tests in a few seconds, without the data, and checks that this page matches `results/`.
+With Python 3.12 or later, this downloads the data (about 150 MB) and rewrites every number and figure above in about 20 minutes on 4 CPU cores. `python -m pytest` runs the tests in a few seconds, without the data, and checks that this page matches `results/`.
 
 `run_all.py` tells the whole analysis, `src/` holds the functions it calls, and the [notebook](notebooks/fraud_detection.ipynb) explains the reasoning step by step.
 
@@ -79,6 +81,7 @@ With Python 3.12 or later, this downloads the data (about 150 MB) and rewrites e
 
 - **Two days are not many.** Swapping them already changes the ranking of the models. A firm answer would take weeks of data.
 - **The second day is no longer a blind test.** No setting was chosen on it, but its results were seen several times during the rewrite.
+- **Real labels come late.** Here the model knows every fraud of the first day when the second one starts. A bank often learns of a fraud when the customer complains, so the [handbook](https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_3_GettingStarted/BaselineModeling.html) of the group that published the data leaves a week between training and test.
 - **The cost model is simple.** Every check costs the same and always stops the fraud. The rule also lets small frauds through, although a small payment can be the test of a stolen card.
 - **The features are anonymous.** `V1` to `V28` are principal components, so no result can be explained in business terms.
 
@@ -87,6 +90,7 @@ With Python 3.12 or later, this downloads the data (about 150 MB) and rewrites e
 - Machine Learning Group, Université Libre de Bruxelles. [Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), Kaggle. See [`data/README.md`](data/README.md).
 - A. Dal Pozzolo, O. Caelen, R. A. Johnson and G. Bontempi. [Calibrating Probability with Undersampling for Unbalanced Classification](https://doi.org/10.1109/SSCI.2015.33). *IEEE SSCI*, 2015. The correction of section 3.
 - C. Elkan. [The Foundations of Cost-Sensitive Learning](https://ijcai.org/proceedings/2001/133). *IJCAI*, 2001. The cost rule of section 3.
+- Y.-A. Le Borgne, W. Siblini, B. Lebichot and G. Bontempi. [Reproducible Machine Learning for Credit Card Fraud Detection: Practical Handbook](https://fraud-detection-handbook.github.io/fraud-detection-handbook/). Université Libre de Bruxelles, 2022. The delay mentioned in the limits.
 - N. V. Chawla, K. W. Bowyer, L. O. Hall and W. P. Kegelmeyer. [SMOTE: Synthetic Minority Over-sampling Technique](https://doi.org/10.1613/jair.953). *JAIR* 16, 2002.
 
 The code is under the [MIT license](LICENSE).

@@ -7,9 +7,9 @@ from sklearn.datasets import make_classification
 
 from src.data import (
     ONE_DAY,
-    distance_to_known_frauds,
     features_and_labels,
-    near_copies,
+    find_bursts,
+    share_already_seen,
     shuffle_days,
     split_by_day,
 )
@@ -49,25 +49,35 @@ def test_time_is_not_a_feature(transactions):
     assert y.sum() == transactions["Class"].sum()
 
 
-def test_distance_is_zero_for_a_copy_of_a_known_fraud():
-    train = pd.DataFrame({"Time": 0, "V1": [0.0, 1.0, 5.0], "Class": [0, 1, 1]})
-    test = pd.DataFrame({"Time": 1, "V1": [5.0, 9.0, 1.0], "Class": [1, 1, 0]})
-    copy, new = distance_to_known_frauds(train, test)  # the legitimate row is left out
-    assert copy == 0
-    assert new > 0
-
-
-def test_near_copies_are_twins_separated_by_the_split():
-    # Frauds at 0.0 and 0.1 on day 1, at 5 and 50 on day 2, and one legitimate row a day.
+def test_bursts_are_chains_of_near_copies():
+    # Frauds at 0, 2 and 4 on day 1, at 7 and 50 on day 2, and one legitimate row at 2.
+    # The two days are 3 apart at the closest, so 0 and 4 only belong together through 2.
     transactions = pd.DataFrame(
         {
-            "Time": [0, 0, 0, ONE_DAY, ONE_DAY, ONE_DAY],
-            "V1": [0.0, 0.1, 1.0, 5.0, 50.0, 1.0],
-            "Class": [1, 1, 0, 1, 1, 0],
+            "Time": [0, 0, 0, 0, ONE_DAY, ONE_DAY],
+            "V1": [0.0, 2.0, 2.0, 4.0, 7.0, 50.0],
+            "Class": [1, 0, 1, 1, 1, 1],
         }
     )
-    train, test = transactions.iloc[[0, 2, 3]], transactions.iloc[[1, 4, 5]]
-    assert near_copies(train, test, transactions).tolist() == [True, False]
+    bursts = find_bursts(transactions)
+    assert bursts.index.tolist() == [0, 2, 3, 4, 5]  # the legitimate row is left out
+    assert bursts.tolist() == [0, 0, 0, 1, 2]
+
+
+def test_a_burst_kept_whole_stays_on_one_side(transactions):
+    frauds = transactions.index[transactions["Class"] == 1]
+    bursts = pd.Series(np.arange(len(frauds)) // 4, index=frauds)  # four frauds in each
+    cut = split_by_day(shuffle_days(transactions, seed=0))
+    whole = split_by_day(shuffle_days(transactions, seed=0, bursts=bursts))
+    assert share_already_seen(bursts, *cut) > 0.5
+    assert share_already_seen(bursts, *whole) == 0
+
+
+def test_share_already_seen_by_hand():
+    bursts = pd.Series([0, 0, 1], index=[10, 11, 12])
+    train, test = pd.DataFrame(index=[10, 20]), pd.DataFrame(index=[11, 12, 21])
+    # Two frauds are tested, 11 and 12. The training set has 10, of the same burst as 11.
+    assert share_already_seen(bursts, train, test) == 0.5
 
 
 @pytest.mark.parametrize("remedy", ["Undersampling", "SMOTE"])

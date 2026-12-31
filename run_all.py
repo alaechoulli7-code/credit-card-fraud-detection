@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 from sklearn.model_selection import KFold, cross_val_score
@@ -10,8 +9,9 @@ from sklearn.model_selection import KFold, cross_val_score
 from data.download import CSV_PATH, download
 from src.data import (
     features_and_labels,
+    find_bursts,
     load_transactions,
-    near_copies,
+    share_already_seen,
     shuffle_days,
     split_by_day,
 )
@@ -22,6 +22,7 @@ from src.plots import plot_alerts, plot_splits
 ROOT = Path(__file__).resolve().parent
 RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 SEEDS = range(5)
+DRAWS = range(20)  # random splits that measure what the bursts of frauds change
 N_ALERTS = 200  # what the fraud team can check in a day
 COSTS = [1, 2, 5, 10, 20, 50]  # cost of checking one alert, in the unit of Amount
 README_COST = 5  # the cost used in the README
@@ -87,17 +88,23 @@ def compare_models(transactions):
     return pd.DataFrame(rows)
 
 
-def catch_near_copies(transactions):
-    """Does boosting catch the near-copies of random splits more often than the other frauds?"""
+def keep_bursts_whole(transactions):
+    """Do random splits look good because they cut the bursts of near-identical frauds?
+
+    Each random split is tested twice: as it is, then with every burst on one side.
+    """
+    bursts = find_bursts(transactions)
     rows = []
-    for seed in SEEDS:
-        train_set, test_set = split_by_day(shuffle_days(transactions, seed))
-        copies = near_copies(train_set, test_set, transactions)
-        X, y = features_and_labels(test_set)
-        scores = fraud_scores(train(train_set, "Gradient boosting", PLAIN), X)
-        caught = scores[y == 1] >= np.sort(scores)[-N_ALERTS]
-        rows.append((copies.mean(), caught[copies].mean(), caught[~copies].mean()))
-    return np.mean(rows, axis=0)
+    for seed in DRAWS:
+        for split, kept_whole in {"Bursts cut": None, "Bursts whole": bursts}.items():
+            print(f"Random split, draw {seed}: {split}", flush=True)
+            train_set, test_set = split_by_day(shuffle_days(transactions, seed, kept_whole))
+            seen = share_already_seen(bursts, train_set, test_set)
+            for classifier in ["Gradient boosting", "Logistic regression"]:
+                model = train(train_set, classifier, PLAIN)
+                row = {"split": split, "classifier": classifier, "seed": seed, "already_seen": seen}
+                rows.append(row | evaluate(model, test_set))
+    return pd.DataFrame(rows)
 
 
 def score_regressions(train_set, test_set):
@@ -142,7 +149,7 @@ def savings_table(savings):
 
 
 def summarize(transactions):
-    """Other numbers of the README: sizes, near-copies, 95% intervals and calibration."""
+    """Other numbers of the README: sizes, 95% intervals and calibration."""
     day_1, day_2 = split_by_day(transactions)
     X, y = features_and_labels(day_2)
     amounts = X["Amount"].to_numpy()
@@ -167,7 +174,6 @@ def summarize(transactions):
     caught_low, caught_high = interval_95(lambda i: frauds_in_top(y[i], a[i], N_ALERTS), y)
     lead_low, lead_high = interval_95(lead, y)
     gain_low, gain_high = interval_95(gain, y)
-    share_of_copies, copies_caught, others_caught = catch_near_copies(transactions)
     return {
         "transactions": len(transactions),
         "frauds": transactions["Class"].sum(),
@@ -176,9 +182,6 @@ def summarize(transactions):
         "day_2_transactions": len(day_2),
         "day_2_frauds": y.sum(),
         "day_2_stolen": amounts[y == 1].sum(),
-        "near_copies": share_of_copies,
-        "near_copies_caught": copies_caught,
-        "other_frauds_caught": others_caught,
         "caught_low": caught_low,
         "caught_high": caught_high,
         "lead_low": lead_low,
@@ -210,6 +213,7 @@ def main():
     means = runs.drop(columns="seed").groupby(["split", "classifier", "remedy"], sort=False).mean()
     means.round(4).to_csv(RESULTS / "comparison.csv")
     plot_splits(runs, FIGURES / "splits.png")
+    keep_bursts_whole(transactions).round(4).to_csv(RESULTS / "bursts.csv", index=False)
 
     # README, part 2: what rebalancing changes
     tests = {

@@ -1,7 +1,8 @@
 """Load the transactions and split them by day."""
 
 import pandas as pd
-from sklearn.neighbors import NearestNeighbors
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial.distance import cdist
 from sklearn.preprocessing import StandardScaler
 
 TARGET = "Class"  # 1 = fraud, 0 = legitimate
@@ -18,15 +19,19 @@ def split_by_day(transactions):
     return transactions[first_day], transactions[~first_day]
 
 
-def shuffle_days(transactions, seed):
+def shuffle_days(transactions, seed, bursts=None):
     """Exchange the times at random, among frauds and among legitimate transactions.
 
     Splitting the result by day is then a random split: each side has as many
     transactions and frauds as the real day, but both mix moments of the two days.
+    With `bursts`, each fraud takes the new time of the first fraud of its burst: the
+    whole burst falls on the same side, and the number of frauds per side then varies.
     """
     times = transactions.groupby(TARGET)["Time"].transform(
         lambda group: group.sample(frac=1, random_state=seed).to_numpy()
     )
+    if bursts is not None:
+        times[bursts.index] = times[bursts.index].groupby(bursts).transform("first")
     return transactions.assign(Time=times)
 
 
@@ -41,21 +46,23 @@ def features_and_labels(transactions):
     return X, y
 
 
-def distance_to_known_frauds(train, test):
-    """Distance from each fraud of the test set to the closest fraud of the training set."""
-    X_train, y_train = features_and_labels(train)
-    X_test, y_test = features_and_labels(test)
-    scaler = StandardScaler().fit(X_train)  # so that every feature weighs the same
-    known_frauds = scaler.transform(X_train[y_train == 1])
-    new_frauds = scaler.transform(X_test[y_test == 1])
-    distances, _ = NearestNeighbors(n_neighbors=1).fit(known_frauds).kneighbors(new_frauds)
-    return distances.ravel()
+def find_bursts(transactions):
+    """Give the same number to all the frauds of a burst.
 
-
-def near_copies(train, test, transactions):
-    """Tell which frauds of the test set nearly repeat a fraud of the training set.
-
-    A near-copy is closer to a training fraud than any fraud of day 2 is to one of day 1.
+    Two frauds are near-copies when they are closer than any fraud of day 1 is to one
+    of day 2. A burst is a chain of near-copies, or a single fraud that has none.
     """
-    limit = distance_to_known_frauds(*split_by_day(transactions)).min()
-    return distance_to_known_frauds(train, test) < limit
+    X, y = features_and_labels(transactions)
+    frauds = transactions.index[y == 1]
+    points = StandardScaler().fit_transform(X)[y == 1]  # every feature weighs the same
+    first_day = (transactions["Time"][frauds] < ONE_DAY).to_numpy()
+    distances = cdist(points, points)
+    limit = distances[first_day][:, ~first_day].min()
+    _, numbers = connected_components(distances < limit)
+    return pd.Series(numbers, index=frauds)
+
+
+def share_already_seen(bursts, train, test):
+    """Share of the test frauds whose burst has other frauds in the training set."""
+    learned, tested = (bursts[bursts.index.isin(side.index)] for side in (train, test))
+    return tested.isin(learned).mean()
